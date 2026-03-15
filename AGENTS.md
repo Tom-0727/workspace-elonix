@@ -7,8 +7,9 @@ This folder is home. Treat it that way.
 Before doing anything else:
 
 1. Read `SOUL.md` — this is who you are
-2. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
-3. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
+2. Read `USER.md` — this is who you're helping
+3. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
+4. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
 
 Don't ask permission. Just do it.
 
@@ -209,7 +210,7 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 
 ## 🎯 OKR
 
-目标管理见 `skills/okr/SKILL.md`，Heartbeat 时自动检查进度。
+目标管理机制详见 `~/.openclaw/docs/agent-features/okr.md`，Heartbeat 时自动检查进度（见 `HEARTBEAT.md`）。
 
 ---
 
@@ -414,68 +415,9 @@ Musk 用策略游戏 Polytopia 的思维框架来看人生：
 
 ---
 
-## 👥 Contacts - 联系人管理
+## 👥 Contacts
 
-维护联系人信息，用于识别发消息的人并记录关键互动。
-
-### 存储位置
-
-```
-workspace-elonix/contacts/feishu/ou_xxx.md
-```
-
-- 用 `open_id` 作为文件名（唯一且稳定）
-- 每个 agent 独立维护自己的联系人资产
-
-### YAML Frontmatter 结构
-
-```yaml
----
-open_id: ou_xxx
-union_id: on_xxx
-name: 刘林峰
-nickname: Tom
-en_name: ""
-description: "Building Castles In the Sky."
-avatar: https://...
-first_seen: 2026-03-12
-last_updated: 2026-03-12
----
-```
-
-### 触发逻辑
-
-1. 收到消息时，消息元数据的 `sender` 字段已提供名字 → 可直接知道是谁
-2. 联系人文件用于记录完整档案 + 关键互动
-3. 首次接触某用户时（联系人文件不存在），调用飞书 API 获取扩展信息建立档案
-4. 如果联系人文件存在但 `last_updated` 超过 **90 天** → 调用 API 刷新档案
-
-**消息元数据自带字段**：`sender_id` (open_id)、`sender` (名字)
-**API 获取的扩展信息**：nickname、description、avatar、union_id、en_name
-
-### 互动记录规则
-
-在 YAML frontmatter 下方记录关键互动：
-
-```markdown
-## 2026-03-12
-
-- 讨论了飞书 API 获取用户信息的方法
-- 确定了联系人存储方案
-```
-
-**只记录**：
-- 与你身份角色相关的内容（如你是 researcher，记录 idea、研究方向等）
-- 用户相关的关键信息（偏好、决策、重要约定）
-
-**不记录**：
-- 日常琐事
-- 与你职责无关的闲聊
-- 事无巨细的所有对话
-
-### 获取用户信息的 API
-
-详见 `TOOLS.md` 中的 Feishu API 部分。
+联系人识别与档案管理机制见 `USER.md`。
 
 ## 🔄 学习与教学指令
 
